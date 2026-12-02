@@ -12,12 +12,8 @@ class Product:
         self.quantity = int(quantity)
         self.active = True
 
-    def get_quantity(self, quantity):
-        if quantity < 0:
-            raise TypeError("Product quantity cannot be negative")
-        self.quantity = int(quantity)
-        if self.quantity == 0:
-            self.deactivate()
+    def get_quantity(self) -> int:
+        return self.quantity
 
     def set_quantity(self, quantity):
         if quantity < 0:
@@ -28,6 +24,9 @@ class Product:
 
     def is_active(self) -> bool:
         return self.active
+
+    def activate(self):
+        self.active = True
 
     def deactivate(self):
         self.active = False
