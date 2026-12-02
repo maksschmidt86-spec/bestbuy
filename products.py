@@ -1,5 +1,11 @@
+"""Product module containing the Product class."""
+
+
 class Product:
+    """Represents a product available in the store."""
+
     def __init__(self, name, price, quantity):
+        """Initialize a new product instance and validate input values."""
         if not isinstance(name, str) or not name.strip():
             raise TypeError("Product name cannot be empty")
         if price < 0:
@@ -13,9 +19,11 @@ class Product:
         self.active = True
 
     def get_quantity(self) -> int:
+        """Return the available stock quantity."""
         return self.quantity
 
     def set_quantity(self, quantity):
+        """Update product quantity and deactivate it if quantity reaches zero."""
         if quantity < 0:
             raise ValueError("Menge darf nicht negativ sein.")
         self.quantity = int(quantity)
@@ -23,18 +31,23 @@ class Product:
             self.deactivate()
 
     def is_active(self) -> bool:
+        """Return whether the product is active."""
         return self.active
 
     def activate(self):
+        """Activate the product."""
         self.active = True
 
     def deactivate(self):
+        """Deactivate the product."""
         self.active = False
 
     def show(self):
+        """Print a readable representation of the product."""
         print(f"{self.name}, Price: {self.price}, Quantity: {self.quantity}")
 
     def buy(self, quantity) -> float:
+        """Buy a given quantity of the product and return the total price."""
         if not self.active:
             raise Exception("Product is not active")
         if quantity <= 0:
@@ -42,14 +55,16 @@ class Product:
         if quantity > self.quantity:
             raise ValueError("Not enough stock in stock")
 
-        total_price =float(quantity * self.price)
+        total_price = float(quantity * self.price)
         self.quantity -= int(quantity)
         if self.quantity == 0:
             self.deactivate()
         return total_price
 
+
 def main():
-    bose =Product("Bose QuietComfort Earbuds", price=250, quantity=500)
+    """Run basic checks for the Product class."""
+    bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
     mac = Product("MacBook Air M2", price=1450, quantity=100)
 
     print(bose.buy(50))
@@ -61,6 +76,7 @@ def main():
 
     bose.set_quantity(1000)
     bose.show()
+
 
 if __name__ == "__main__":
     main()

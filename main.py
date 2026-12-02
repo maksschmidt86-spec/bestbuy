@@ -1,8 +1,11 @@
+"""Command-line interface for the Best Buy store application."""
+
 import products
 import store
 
 
 def list_products(store_obj: store.Store) -> None:
+    """Display all active products in the store."""
     active_products = store_obj.get_all_products()
     print("------")
     for index, product in enumerate(active_products, start=1):
@@ -12,11 +15,13 @@ def list_products(store_obj: store.Store) -> None:
 
 
 def show_total_amount(store_obj: store.Store) -> None:
+    """Display the total number of items available in the store."""
     total = store_obj.get_total_quantity()
     print(f"Total of {total} items in store")
 
 
 def make_order(store_obj: store.Store) -> None:
+    """Handle interactive order creation for the user."""
     active_products = store_obj.get_all_products()
     if not active_products:
         print("No active products available in store.")
@@ -53,11 +58,12 @@ def make_order(store_obj: store.Store) -> None:
             total_cost = store_obj.order(shopping_list)
             print("********")
             print(f"Order made! Total payment: ${total_cost}")
-        except Exception as error:
+        except ValueError as error:
             print(f"Order failed: {error}")
 
 
 def start(store_obj: store.Store) -> None:
+    """Start the interactive store menu loop."""
     while True:
         print("\n   Store Menu\n   ----------")
         print("1. List all products in store")
@@ -80,7 +86,7 @@ def start(store_obj: store.Store) -> None:
 
 
 def main() -> None:
-    # setup initial stock of inventory
+    """Initialize default inventory and start the store CLI."""
     product_list = [
         products.Product("MacBook Air M2", price=1450, quantity=100),
         products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
